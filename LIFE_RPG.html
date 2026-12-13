@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1038">
+<meta name="description" content="Turn your real-life goals into quests. Earn XP, level up, and build your character.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>LIFE RPG</title>
+<style>
+:root{--bg:#090e1b;--panel:#111a2c;--panel2:#17233a;--line:#263653;--text:#edf3ff;--muted:#9aaac4;--blue:#72aaff;--gold:#f5c76b;--green:#6cdaa5;--red:#ff8585;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1c3154 0,transparent 50%),var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:20px 18px 80px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{font-weight:900;letter-spacing:.14em;font-size:18px}.brand span{color:var(--blue)}.topright{display:flex;gap:8px;align-items:center}.pill{border:1px solid var(--line);background:#101a2b;border-radius:999px;padding:7px 11px;color:var(--muted);font-size:12px}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 14px;font-weight:650}button.primary{background:linear-gradient(135deg,#3978cf,#6c9fff);border:0;color:#071326}button.ghost{background:transparent}button.danger{color:var(--red)}button:disabled{opacity:.4;cursor:not-allowed}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(25px,4vw,36px);margin-bottom:4px}h2{font-size:18px;margin-bottom:14px}h3{font-size:15px;margin-bottom:6px}.muted{color:var(--muted)}.tiny{font-size:12px}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:800;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-bottom:16px}.card{background:linear-gradient(145deg,rgba(23,35,58,.96),rgba(14,22,38,.98));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 14px 36px #0003}
+.char{display:flex;align-items:center;gap:15px;margin-top:12px}.avatar{width:72px;height:72px;border-radius:20px;background:linear-gradient(145deg,#263f68,#101a2c);display:grid;place-items:center;font-size:34px;border:1px solid #49648c}.charinfo{flex:1;min-width:0}.rank{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.12em}
+.xphead{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin:12px 0 6px}.bar{height:10px;border-radius:20px;background:#27354e;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#4788ec,#85c4ff);border-radius:20px;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#101a2c;border:1px solid var(--line);padding:12px;border-radius:14px}.stat .n{font-size:22px;font-weight:850;margin-top:5px}.stat .label{font-size:11px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.quest{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #263653}.quest:first-of-type{border-top:0}.check{width:23px;height:23px;border:1px solid #526989;border-radius:8px;display:grid;place-items:center;flex:none;color:#061326}.check.done{background:var(--green);border-color:var(--green)}.qbody{flex:1;min-width:0}.qbody strong{display:block;font-size:14px}.qbody small{color:var(--muted)}.xp{font-size:12px;color:var(--blue);font-weight:800;white-space:nowrap}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.tab{white-space:nowrap;background:transparent;color:var(--muted)}.tab.active{background:#1b2c48;border-color:#42618e;color:var(--text)}
+.view{display:none}.view.active{display:block}.list{display:grid;gap:10px}.goal{padding:14px;background:#101a2c;border:1px solid var(--line);border-radius:14px}.goalhead{display:flex;justify-content:space-between;gap:10px}.tag{font-size:11px;color:var(--gold);border:1px solid #65532f;border-radius:999px;padding:3px 8px;white-space:nowrap}.goalbar{height:6px;background:#2a3850;border-radius:9px;margin:12px 0 6px;overflow:hidden}.goalbar i{display:block;height:100%;background:linear-gradient(90deg,#4b83d7,#75d4c0)}.goalfoot{display:flex;justify-content:space-between;align-items:center;gap:8px}.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed #3a4b68;border-radius:14px}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.skill{padding:14px;background:#101a2c;border:1px solid var(--line);border-radius:14px}.skilltop{display:flex;justify-content:space-between;gap:8px}.skillval{font-weight:900;color:var(--blue)}
+.modal{position:fixed;inset:0;background:#020611c9;display:none;place-items:center;padding:18px;z-index:5}.modal.open{display:grid}.dialog{width:min(480px,100%);background:#111b2d;border:1px solid #3a4e70;border-radius:20px;padding:20px;max-height:90vh;overflow:auto}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;padding:12px;border:1px solid #344765;background:#0b1424;color:var(--text);border-radius:11px;outline:none}input:focus,select:focus{border-color:var(--blue)}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e6f1ff;color:#0b1628;padding:10px 16px;border-radius:999px;font-weight:750;box-shadow:0 8px 30px #0007;display:none;z-index:10}
+footer{text-align:center;color:#71819c;font-size:11px;margin-top:24px}.cloudbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cloudbox input{width:min(180px,100%);padding:8px}.cloudbox button{padding:8px 10px;font-size:12px}
+@media(max-width:760px){.hero,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.app{padding:16px 13px 70px}.card{padding:15px}.topright .pill{display:none}}
+
+/* Night-concert anime theme */
+:root{--bg:#1b1038;--panel:#27174d;--panel2:#372266;--line:#5a3d99;--text:#fff4fd;--muted:#c5b3e6;--blue:#5ee7ff;--gold:#ffd86b;--green:#7dffc0}
+body{background:linear-gradient(180deg,#1b1038 40%,#4a1d5e) fixed}
+.card{background:var(--panel);box-shadow:5px 5px 0 #0d0722}
+.goal,.stat,.dialog,.pill{background:#2f1c5a}
+.brand span,h1{color:#ff7ac8}
+button.primary{background:#ff7ac8;color:#24093a}
+.bar>i{background:linear-gradient(90deg,#ff7ac8,#5ee7ff)}
+.tab.active{background:#5ee7ff;color:#160b30;border-color:#5ee7ff}
+#playerName{cursor:pointer}
+#bgm{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:4;border-radius:999px;background:#372266;display:flex;gap:8px;align-items:center}
+.eq{display:flex;gap:2px;height:14px;align-items:flex-end}.eq i{width:3px;height:4px;background:#5ee7ff}
+#bgm.on .eq i{animation:eq .6s ease-in-out infinite alternate}.eq i:nth-child(2){animation-delay:.2s!important}.eq i:nth-child(3){animation-delay:.4s!important}
+@keyframes eq{to{height:14px}}
+@media(prefers-reduced-motion:reduce){#bgm.on .eq i{animation:none;height:10px}}
+.avatar{overflow:hidden;padding:0;cursor:pointer;flex:none}.avatar img{width:100%;height:100%;object-fit:cover}
+.profile{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.timer{text-align:center;margin-bottom:16px}#clock{font-size:52px;font-weight:850;font-variant-numeric:tabular-nums}
+.timer .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}.timer .row .on{border-color:#5ee7ff;color:#5ee7ff}
+#customRow input{width:90px;padding:8px}#customRow[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">LIFE <span>RPG</span></div><div class="topright"><span class="pill" id="saveStatus">● Saved on this device</span><button class="ghost" id="installBtn" hidden>Install app</button></div></header>
+<section class="hero">
+ <div class="card">
+  <div class="eyebrow">Your character</div>
+  <div class="char"><button class="avatar" id="avatar" aria-label="Change profile picture">🎧</button><div class="charinfo"><div class="rank" id="rank">RANK E · TRAINEE</div><h1 id="playerName">The Main Character</h1><div class="muted tiny" id="levelText">Level 1 Adventurer</div></div></div>
+  <div class="profile"><button class="tiny" id="editName">Edit name</button><button class="tiny" id="editPfp">Change photo</button><button class="ghost tiny" id="removePfp" hidden>Remove photo</button><input type="file" id="pfpFile" accept="image/*" hidden></div>
+  <div class="xphead"><span>EXPERIENCE</span><strong id="xpText">0 / 100 XP</strong></div><div class="bar"><i id="xpBar" style="width:0%"></i></div>
+  <p class="muted tiny" style="margin:9px 0 0">Complete quests. Gain experience. Become harder to stop.</p>
+ </div>
+ <div class="card"><div class="sectionhead"><h2 style="margin:0">Character stats</h2><span class="eyebrow">Attributes</span></div><div class="stats" id="stats"></div></div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-view="dashboard">Overview</button><button class="tab" data-view="goals">Goals</button><button class="tab" data-view="quests">Quests</button><button class="tab" data-view="habits">Habit tracker</button><button class="tab" data-view="achievements">Achievements</button><button class="tab" data-view="account">Cloud sync</button>
+</nav>
+<section class="view active" id="dashboard">
+ <div class="card timer"><h2>Focus timer</h2><div id="clock" role="timer">25:00</div>
+  <div class="row"><button data-min="15">15 min</button><button data-min="25" class="on">25 min</button><button data-min="50">50 min</button><button id="customToggle" aria-expanded="false">Custom</button></div>
+  <div class="row" id="customRow" hidden><input id="customHr" type="number" min="0" max="10" placeholder="Hr" aria-label="Hours"><input id="customMin" type="number" min="0" max="59" placeholder="Min" aria-label="Minutes"><input id="customSec" type="number" min="0" max="59" placeholder="Sec" aria-label="Seconds"><button id="customSet">Set time</button></div>
+  <div class="row"><button class="primary" id="timerStart">Start</button><button id="timerReset">Reset</button></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="sectionhead"><h2>Daily quests</h2><button class="primary" id="addQuestTop">+ Quest</button></div><div id="dashQuests"></div></div>
+  <div class="card"><div class="sectionhead"><h2>Active goals</h2><button id="addGoalTop">+ Goal</button></div><div id="dashGoals"></div><div style="margin-top:12px"><div class="eyebrow">Consistency</div><h1 style="margin:4px 0" id="streak">0 days</h1><span class="muted tiny">Days with at least one completed quest</span></div></div>
+ </div>
+</section>
+<section class="view" id="goals"><div class="card"><div class="sectionhead"><h2>Your campaign</h2><button class="primary" id="addGoal">+ New goal</button></div><div class="list" id="goalList"></div></div></section>
+<section class="view" id="quests"><div class="card"><div class="sectionhead"><h2>Quest log</h2><button class="primary" id="addQuest">+ New quest</button></div><div class="list" id="questList"></div></div></section>
+
+<section class="view" id="habits">
+ <div class="card">
+  <div class="sectionhead"><div><h2 style="margin:0">Break the loop</h2><div class="muted tiny">Track habits you're trying to leave behind. Progress, not perfection.</div></div><button class="primary" id="addHabit">+ Track habit</button></div>
+  <div class="list" id="habitList"></div>
+ </div>
+ <p class="muted tiny" style="margin:10px 4px">Habit records stay on this device and are not included in cloud sync or the normal LIFE RPG backup.</p>
+</section>
+<section class="view" id="achievements"><div class="card"><h2>Achievements</h2><div class="list" id="achievementList"></div></div></section>
+<section class="view" id="account"><div class="card"><h2>Cloud sync</h2><p class="muted">Your progress is saved locally automatically. Connect a Firebase account to sync it between your Android phone and PC.</p><div class="cloudbox"><span class="pill" id="cloudState">Cloud not configured</span></div><div id="cloudSetup" class="muted tiny" style="margin-top:12px">Cloud sync becomes available after adding your Firebase project settings. See README.txt inside the app package.</div><div id="authArea" hidden><div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" placeholder="At least 6 characters"></div><div class="actions"><button id="registerBtn">Create account</button><button class="primary" id="loginBtn">Sign in</button></div><p class="muted tiny" id="authMessage"></p><button class="danger ghost" id="logoutBtn" hidden>Sign out</button><button id="syncBtn" hidden>Sync now</button></div></div>
+ <div class="card" style="margin-top:14px"><h2>Backup</h2><p class="muted tiny">Export a backup file or restore one on another device. This is a manual backup, not automatic cloud sync.</p><div class="actions" style="justify-content:flex-start"><button id="exportBtn">Export backup</button><button id="importBtn">Import backup</button><input type="file" id="importFile" accept="application/json" hidden></div></div>
+</section>
+<footer>LIFE RPG · Your life is the campaign. Keep the quests achievable.</footer>
+</div>
+<div class="modal" id="goalModal"><div class="dialog"><h2>Create a goal</h2><div class="field"><label>Goal title</label><input id="goalTitle" maxlength="70" placeholder="e.g. Build a game in Unity"></div><div class="field"><label>Category</label><select id="goalCategory"><option>Physical</option><option>Intelligence</option><option>Creativity</option><option>Music</option><option>Discipline</option><option>Social</option><option>Other</option></select></div><div class="field"><label>Target milestone (optional)</label><input id="goalTarget" maxlength="80" placeholder="e.g. Publish a playable demo"></div><div class="actions"><button class="ghost" data-close="goalModal">Cancel</button><button class="primary" id="saveGoal">Create goal</button></div></div></div>
+<div class="modal" id="questModal"><div class="dialog"><h2>Create a quest</h2><div class="field"><label>Quest name</label><input id="questTitle" maxlength="70" placeholder="e.g. Study mathematics for 30 minutes"></div><div class="field"><label>Related goal</label><select id="questGoal"><option value="">No linked goal</option></select></div><div class="field"><label>Attribute</label><select id="questCategory"><option>Discipline</option><option>Physical</option><option>Intelligence</option><option>Creativity</option><option>Music</option><option>Social</option><option>Other</option></select></div><div class="field"><label>Difficulty / XP</label><select id="questXP"><option value="10">Easy · 10 XP</option><option value="20" selected>Normal · 20 XP</option><option value="35">Hard · 35 XP</option><option value="50">Boss quest · 50 XP</option></select></div><div class="actions"><button class="ghost" data-close="questModal">Cancel</button><button class="primary" id="saveQuest">Add quest</button></div></div></div>
+
+<div class="modal" id="habitModal"><div class="dialog"><h2>Track a habit</h2><div class="field"><label>Habit you want to reduce or quit</label><input id="habitTitle" maxlength="70" placeholder="e.g. Mindless scrolling"></div><div class="field"><label>Why does changing it matter? (optional)</label><input id="habitReason" maxlength="100" placeholder="e.g. More time for things I care about"></div><div class="actions"><button class="ghost" data-close="habitModal">Cancel</button><button class="primary" id="saveHabit">Start tracking</button></div></div></div>
+<button id="bgm" aria-pressed="false"><span class="eq"><i></i><i></i><i></i></span><span id="bgmText">Play focus music</span></button>
+<div class="toast" id="toast"></div>
+<script type="module">
+let initializeApp,getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,getFirestore,doc,getDoc,setDoc;
+
+const FIREBASE_CONFIG = {
+  apiKey: "ADD_YOUR_FIREBASE_API_KEY",
+  authDomain: "ADD_YOUR_PROJECT.firebaseapp.com",
+  projectId: "ADD_YOUR_PROJECT_ID",
+  appId: "ADD_YOUR_FIREBASE_APP_ID"
+};
+const cloudConfigured = !Object.values(FIREBASE_CONFIG).some(v=>String(v).startsWith("ADD_YOUR"));
+let auth=null,db=null,user=null;
+const defaults=()=>({name:"The Main Character",xp:0,level:1,streak:0,lastDoneDate:"",completedDates:[],avatar:"",statsZero:true,stats:{Physical:0,Intelligence:0,Creativity:0,Discipline:0,Social:0,Music:0,Other:0},goals:[],quests:[],createdAt:new Date().toISOString()});
+let state=load();
+const HABIT_KEY="lifeRpgHabitsLocalOnly";
+let habits=loadHabits();
+function loadHabits(){try{return JSON.parse(localStorage.getItem(HABIT_KEY)||"[]")}catch{return []}}
+function saveHabits(){localStorage.setItem(HABIT_KEY,JSON.stringify(habits));renderHabits()}
+function dateKey(d=new Date()){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dayDiff(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/86400000)}
+function habitStreak(h){if(!h.lastClearDate)return 0;let gap=dayDiff(h.lastClearDate,dateKey());return gap<=1?h.currentStreak:0}
+function renderHabits(){
+ const el=document.getElementById("habitList");if(!el)return;
+ if(!habits.length){el.innerHTML='<div class="empty">No habits being tracked yet. Pick one small change to work on.</div>';return}
+ el.innerHTML=habits.map(h=>{let streak=habitStreak(h),checked=h.lastClearDate===dateKey(),todaySlip=h.lastSlipDate===dateKey();return `<div class="goal">
+ <div class="goalhead"><div><h3>${esc(h.title)}</h3><div class="muted tiny">${esc(h.reason||"One day at a time.")}</div></div><span class="tag">${streak} day${streak===1?"":"s"} on track</span></div>
+ <div class="stats" style="margin:12px 0"><div class="stat"><div class="label">CURRENT STREAK</div><div class="n">${streak}</div></div><div class="stat"><div class="label">BEST STREAK</div><div class="n">${h.bestStreak||0}</div></div><div class="stat"><div class="label">CLEAR DAYS</div><div class="n">${h.clearDays||0}</div></div><div class="stat"><div class="label">CHECK-INS</div><div class="n">${h.checkIns||0}</div></div></div>
+ <div class="goalfoot"><span class="muted tiny">${checked?"Today's check-in: on track":todaySlip?"Slip logged today":"No check-in today"}</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="primary tiny" data-habit-clear="${h.id}" ${checked||todaySlip?"disabled":""}>Stayed on track</button><button class="ghost tiny" data-habit-slip="${h.id}" ${todaySlip?"disabled":""}>Log a slip</button><button class="ghost danger tiny" data-habit-delete="${h.id}">×</button></div></div>
+ </div>`}).join("");
+}
+function fix(x){if(x.stats&&!x.statsZero){for(const k in x.stats)x.stats[k]=Math.max(0,x.stats[k]-1);x.statsZero=true}return x}
+function load(){try{let d=defaults(),x=fix(JSON.parse(localStorage.getItem("lifeRpgSave")||"{}"));return {...d,...x,stats:{...d.stats,...x.stats}}}catch{return defaults()}}
+function save(){localStorage.setItem("lifeRpgSave",JSON.stringify(state));render();document.getElementById("saveStatus").textContent="● Saved on this device"}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2200)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const xpNeeded=level=>100+(level-1)*50;
+function levelUp(){while(state.xp>=xpNeeded(state.level)){state.xp-=xpNeeded(state.level);state.level++;toast("LEVEL UP! You reached level "+state.level);jingle()}}
+function today(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function completeQuest(id){let q=state.quests.find(x=>x.id===id);if(!q||q.done)return;q.done=true;q.doneDate=today();state.xp+=q.xp;state.stats[q.category]=(state.stats[q.category]||0)+1;let goal=state.goals.find(g=>g.id===q.goalId);if(goal)goal.progress++;if(state.lastDoneDate!==today()){let yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);let y=yesterday.getFullYear()+"-"+String(yesterday.getMonth()+1).padStart(2,"0")+"-"+String(yesterday.getDate()).padStart(2,"0");state.streak=state.lastDoneDate===y?state.streak+1:1;state.lastDoneDate=today();state.completedDates.push(today())}levelUp();save();toast("Quest complete · +"+q.xp+" XP")}
+function questHTML(q){return `<div class="quest"><button class="check ${q.done?"done":""}" ${q.done?"disabled":""} data-complete="${q.id}">${q.done?"✓":""}</button><div class="qbody"><strong>${esc(q.title)}</strong><small>${esc(q.category)}${q.done?" · Completed":""}</small></div><span class="xp">+${q.xp} XP</span><button class="ghost danger tiny" data-delete-quest="${q.id}" title="Delete quest">×</button></div>`}
+function goalHTML(g){let total=state.quests.filter(q=>q.goalId===g.id).length,done=state.quests.filter(q=>q.goalId===g.id&&q.done).length;let pct=total?Math.round(done/total*100):0;return `<div class="goal"><div class="goalhead"><div><h3>${esc(g.title)}</h3><div class="muted tiny">${esc(g.category)}${g.target?" · "+esc(g.target):""}</div></div><span class="tag">${esc(g.category)}</span></div><div class="goalbar"><i style="width:${pct}%"></i></div><div class="goalfoot"><span class="muted tiny">${done} / ${total} linked quests complete</span><button class="ghost danger tiny" data-delete-goal="${g.id}">Remove</button></div></div>`}
+function render(){showAvatar();document.getElementById("playerName").textContent=state.name;document.getElementById("levelText").textContent="Level "+state.level+" Adventurer";document.getElementById("xpText").textContent=state.xp+" / "+xpNeeded(state.level)+" XP";document.getElementById("xpBar").style.width=Math.min(100,state.xp/xpNeeded(state.level)*100)+"%";document.getElementById("rank").textContent=(state.level>=30?"RANK S · HEADLINER":state.level>=20?"RANK A · IDOL":state.level>=10?"RANK B · FRONTLINER":state.level>=5?"RANK C · RISING STAR": "RANK E · TRAINEE");
+let icons={Physical:"💪",Intelligence:"🧠",Creativity:"🎨",Discipline:"🛡️",Social:"🤝",Music:"🎵",Other:"✨"};document.getElementById("stats").innerHTML=Object.entries(state.stats).map(([k,v])=>`<div class="stat"><div>${icons[k]||"✦"} <span class="label">${k}</span></div><div class="n">${v}</div></div>`).join("");
+let pending=state.quests.filter(q=>!q.done),recent=pending.slice(0,5);document.getElementById("dashQuests").innerHTML=recent.length?recent.map(questHTML).join(""):'<div class="empty">No active quests. Add one small mission to get started.</div>';
+let active=state.goals.slice(0,3);document.getElementById("dashGoals").innerHTML=active.length?active.map(goalHTML).join(""):'<div class="empty">Your campaign is waiting. Create your first goal.</div>';
+document.getElementById("goalList").innerHTML=state.goals.length?state.goals.map(goalHTML).join(""):'<div class="empty">No goals yet. Give your character a direction.</div>';
+document.getElementById("questList").innerHTML=state.quests.length?state.quests.map(questHTML).join(""):'<div class="empty">Your quest log is empty.</div>';
+document.getElementById("streak").textContent=state.streak+" days";
+document.getElementById("questGoal").innerHTML='<option value="">No linked goal</option>'+state.goals.map(g=>`<option value="${g.id}">${esc(g.title)}</option>`).join("");
+let ach=[["First steps","Complete your first quest",state.quests.some(q=>q.done)],["Getting serious","Reach level 5",state.level>=5],["Campaign started","Create your first goal",state.goals.length>0],["Consistency","Build a 7-day streak",state.streak>=7],["Quest hunter","Complete 25 quests",state.quests.filter(q=>q.done).length>=25],["Veteran","Reach level 10",state.level>=10]];
+document.getElementById("achievementList").innerHTML=ach.map(a=>`<div class="goal" style="display:flex;align-items:center;gap:12px"><div style="font-size:25px">${a[2]?"🏆":"🔒"}</div><div><strong>${a[0]}</strong><div class="muted tiny">${a[1]}</div></div><span class="tag" style="margin-left:auto">${a[2]?"Unlocked":"Locked"}</span></div>`).join("");
+}
+function open(id){document.getElementById(id).classList.add("open")}function close(id){document.getElementById(id).classList.remove("open")}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.view))});
+document.getElementById("addGoal").onclick=document.getElementById("addGoalTop").onclick=()=>open("goalModal");
+document.getElementById("addQuest").onclick=document.getElementById("addQuestTop").onclick=()=>open("questModal");
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>close(b.dataset.close));
+document.getElementById("saveGoal").onclick=()=>{let title=document.getElementById("goalTitle").value.trim();if(!title)return toast("Give your goal a title first.");state.goals.push({id:crypto.randomUUID(),title,category:document.getElementById("goalCategory").value,target:document.getElementById("goalTarget").value.trim(),progress:0});document.getElementById("goalTitle").value="";document.getElementById("goalTarget").value="";close("goalModal");save();toast("New campaign added.")};
+document.getElementById("saveQuest").onclick=()=>{let title=document.getElementById("questTitle").value.trim();if(!title)return toast("Give your quest a name.");state.quests.unshift({id:crypto.randomUUID(),title,goalId:document.getElementById("questGoal").value,category:document.getElementById("questCategory").value,xp:Number(document.getElementById("questXP").value),done:false});document.getElementById("questTitle").value="";close("questModal");save();toast("Quest added to your log.")};
+document.addEventListener("click",e=>{let c=e.target.closest("[data-complete]");if(c)completeQuest(c.dataset.complete);let d=e.target.closest("[data-delete-quest]");if(d&&confirm("Delete this quest?")){state.quests=state.quests.filter(q=>q.id!==d.dataset.deleteQuest);save()}let g=e.target.closest("[data-delete-goal]");if(g&&confirm("Remove this goal? Linked quests will remain.")){state.goals=state.goals.filter(x=>x.id!==g.dataset.deleteGoal);state.quests.forEach(q=>{if(q.goalId===g.dataset.deleteGoal)q.goalId=""});save()}});
+document.getElementById("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="life-rpg-backup.json";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!x.stats||!Array.isArray(x.quests)||!Array.isArray(x.goals))throw Error();state={...defaults(),...fix(x)};save();toast("Backup restored.")}catch{toast("That backup file is not valid.")}};
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+let installPrompt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;let b=document.getElementById("installBtn");b.hidden=false;b.onclick=async()=>{installPrompt.prompt();installPrompt=null;b.hidden=true}});
+if(cloudConfigured){try{
+const F="https://www.gstatic.com/firebasejs/10.14.1/firebase-";
+({initializeApp}=await import(F+"app.js"));
+({getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut}=await import(F+"auth.js"));
+({getFirestore,doc,getDoc,setDoc}=await import(F+"firestore.js"));
+const app=initializeApp(FIREBASE_CONFIG);auth=getAuth(app);db=getFirestore(app);document.getElementById("cloudState").textContent="Firebase configured";document.getElementById("cloudState").style.color="var(--green)";document.getElementById("cloudSetup").textContent="Sign in on each device using the same email and password.";document.getElementById("authArea").hidden=false;onAuthStateChanged(auth,async u=>{user=u;document.getElementById("logoutBtn").hidden=!u;document.getElementById("syncBtn").hidden=!u;document.getElementById("loginBtn").hidden=!!u;document.getElementById("registerBtn").hidden=!!u;document.getElementById("authMessage").textContent=u?"Signed in as "+u.email:"Not signed in.";if(u){let snap=await getDoc(doc(db,"users",u.uid));if(snap.exists()){let remote=snap.data().save;if(remote&&confirm("Cloud save found. Load it? Choose Cancel to keep this device's save.")){state={...defaults(),...fix(remote)};save()}}}})}catch(e){document.getElementById("cloudState").textContent="Firebase setup error";document.getElementById("cloudSetup").textContent=e.message}}
+else{document.getElementById("cloudState").textContent="Cloud not configured";document.getElementById("authArea").hidden=true}
+document.getElementById("registerBtn").onclick=async()=>{try{await createUserWithEmailAndPassword(auth,document.getElementById("email").value,document.getElementById("password").value)}catch(e){document.getElementById("authMessage").textContent=e.message}};
+document.getElementById("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,document.getElementById("email").value,document.getElementById("password").value)}catch(e){document.getElementById("authMessage").textContent=e.message}};
+document.getElementById("logoutBtn").onclick=()=>signOut(auth);
+document.getElementById("syncBtn").onclick=async()=>{try{await setDoc(doc(db,"users",user.uid),{save:state,updatedAt:new Date().toISOString()});toast("Cloud save updated.");document.getElementById("saveStatus").textContent="● Synced to cloud"}catch(e){toast("Sync failed: "+e.message)}};
+
+document.getElementById("addHabit").onclick=()=>open("habitModal");
+document.getElementById("saveHabit").onclick=()=>{let title=document.getElementById("habitTitle").value.trim();if(!title)return toast("Name the habit you're working on.");habits.unshift({id:crypto.randomUUID(),title,reason:document.getElementById("habitReason").value.trim(),currentStreak:0,bestStreak:0,clearDays:0,checkIns:0,lastClearDate:"",lastSlipDate:"",createdAt:dateKey()});document.getElementById("habitTitle").value="";document.getElementById("habitReason").value="";close("habitModal");saveHabits();toast("Habit tracker added. Start with today.")};
+document.addEventListener("click",e=>{
+ let clear=e.target.closest("[data-habit-clear]");if(clear){let h=habits.find(x=>x.id===clear.dataset.habitClear);if(h&&h.lastClearDate!==dateKey()&&h.lastSlipDate!==dateKey()){let yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);let y=dateKey(yesterday);h.currentStreak=h.lastClearDate===y?h.currentStreak+1:1;h.bestStreak=Math.max(h.bestStreak,h.currentStreak);h.clearDays=(h.clearDays||0)+1;h.checkIns=(h.checkIns||0)+1;h.lastClearDate=dateKey();saveHabits();toast("Check-in saved. Keep going, one day at a time.")}}
+ let slip=e.target.closest("[data-habit-slip]");if(slip){let h=habits.find(x=>x.id===slip.dataset.habitSlip);if(h&&h.lastSlipDate!==dateKey()){h.currentStreak=0;h.lastSlipDate=dateKey();h.checkIns=(h.checkIns||0)+1;saveHabits();toast("Slip logged. No shame; restart with the next decision.")}}
+ let del=e.target.closest("[data-habit-delete]");if(del&&confirm("Delete this habit tracker and its local history?")){habits=habits.filter(x=>x.id!==del.dataset.habitDelete);saveHabits()}
+});
+// Original chord loop made in the browser, no audio files
+let ac,timer,beat=0;
+function note(f,len,vol,when=0){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+when;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len)}
+const chords=[[349,440,523,659],[330,392,494,587],[294,349,440,523],[262,330,392,494]];
+function tick(){const c=chords[Math.floor(beat/8)%4];if(beat%8===0)c.forEach(f=>note(f/2,3,.04));note(c[[0,1,2,3,2,1,3,2][beat%8]],.5,.05);beat++}
+function jingle(){ac=ac||new AudioContext();ac.resume();[523,659,784,1047].forEach((f,i)=>note(f,.4,.08,i*.11))}
+document.getElementById("bgm").onclick=e=>{const b=e.currentTarget;ac=ac||new AudioContext();ac.resume();if(timer){clearInterval(timer);timer=null}else{tick();timer=setInterval(tick,380)}b.classList.toggle("on",!!timer);b.setAttribute("aria-pressed",!!timer);document.getElementById("bgmText").textContent=timer?"Pause music":"Play focus music"};
+const $=id=>document.getElementById(id);
+function rename(){const n=prompt("Name your character",state.name);if(n&&n.trim()){state.name=n.trim().slice(0,30);save()}}
+function showAvatar(){const ok=String(state.avatar).startsWith("data:image/");const el=$("avatar");if(ok){const i=new Image();i.src=state.avatar;i.alt="";el.replaceChildren(i)}else el.textContent="🎧";$("removePfp").hidden=!ok}
+$("editName").onclick=rename;
+$("avatar").onclick=$("editPfp").onclick=()=>$("pfpFile").click();
+$("removePfp").onclick=()=>{state.avatar="";save()};
+$("pfpFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const img=await createImageBitmap(f),m=Math.min(img.width,img.height),c=document.createElement("canvas");c.width=c.height=256;c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,256,256);state.avatar=c.toDataURL("image/jpeg",.85);save()}catch{toast("Couldn't use that image. Try a JPG or PNG.")}};
+let mins=25,left=mins*60000,endAt=0,clockId=null;
+function drawClock(){const t=Math.ceil(left/1000);const h=Math.floor(t/3600);$("clock").textContent=(h?h+":":"")+String(Math.floor(t/60)%60).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function stopClock(label){clearInterval(clockId);clockId=null;$("timerStart").textContent=label}
+function resetClock(){stopClock("Start");left=mins*60000;drawClock()}
+function countDown(){left=Math.max(0,endAt-Date.now());drawClock();if(!left){jingle();toast("Focus session complete. Take a short break.");resetClock()}}
+$("timerStart").onclick=()=>{ac=ac||new AudioContext();ac.resume();if(clockId){left=Math.max(0,endAt-Date.now());drawClock();stopClock("Resume")}else{endAt=Date.now()+left;clockId=setInterval(countDown,250);$("timerStart").textContent="Pause"}};
+$("timerReset").onclick=resetClock;
+document.querySelectorAll("[data-min]").forEach(b=>b.onclick=()=>{mins=Number(b.dataset.min);document.querySelectorAll("[data-min]").forEach(x=>x.classList.toggle("on",x===b));resetClock()});
+$("customToggle").onclick=()=>{const r=$("customRow");r.hidden=!r.hidden;$("customToggle").setAttribute("aria-expanded",!r.hidden)};
+$("customSet").onclick=()=>{const h=Number($("customHr").value),m=Number($("customMin").value),sec=Number($("customSec").value),total=h*3600+m*60+sec;if(!Number.isInteger(h)||h<0||m>59||!Number.isInteger(m)||!Number.isInteger(sec)||m<0||sec<0||sec>59||total<1||total>36000)return toast("Use up to 10 hours, with minutes and seconds from 0 to 59.");mins=total/60;document.querySelectorAll("[data-min]").forEach(x=>x.classList.remove("on"));$("customToggle").classList.add("on");resetClock()};
+document.querySelectorAll("[data-min]").forEach(b=>b.addEventListener("click",()=>$("customToggle").classList.remove("on")));
+renderHabits();
+render();
+</script>
+</body></html>
